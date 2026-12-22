@@ -1,0 +1,5 @@
+label,count,percent,unique_count,unique_percent,label_raw
+BENIGN,168186,98.7204,162157,98.6957,BENIGN
+Web Attack - Brute Force,1507,0.8846,1470,0.8947,Web Attack � Brute Force
+Web Attack - XSS,652,0.3827,652,0.3968,Web Attack � XSS
+Web Attack - Sql Injection,21,0.0123,21,0.0128,Web Attack � Sql Injection

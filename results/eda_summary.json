@@ -1,0 +1,70 @@
+{
+  "dataset": "CICIDS2017 (CIC-IDS-2017), MachineLearningCSV",
+  "file": "Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv",
+  "file_bytes": 52023263,
+  "sha256": "d67066211fb1689c78406f1506f4c44704ecb92088353d5c96d96d6474eb819d",
+  "generated_on": "2026-12-22",
+  "rows": 170366,
+  "columns": 79,
+  "unique_column_names": 78,
+  "duplicate_column_names": {
+    "Fwd Header Length": 2
+  },
+  "wrong_width_rows": 0,
+  "duplicate_rows": 6066,
+  "duplicate_rows_percent": 3.5606,
+  "unique_rows": 164300,
+  "labels": [
+    {
+      "label": "BENIGN",
+      "label_raw": "BENIGN",
+      "count": 168186,
+      "percent": 98.7204,
+      "unique_count": 162157,
+      "unique_percent": 98.6957
+    },
+    {
+      "label": "Web Attack - Brute Force",
+      "label_raw": "Web Attack � Brute Force",
+      "count": 1507,
+      "percent": 0.8846,
+      "unique_count": 1470,
+      "unique_percent": 0.8947
+    },
+    {
+      "label": "Web Attack - XSS",
+      "label_raw": "Web Attack � XSS",
+      "count": 652,
+      "percent": 0.3827,
+      "unique_count": 652,
+      "unique_percent": 0.3968
+    },
+    {
+      "label": "Web Attack - Sql Injection",
+      "label_raw": "Web Attack � Sql Injection",
+      "count": 21,
+      "percent": 0.0123,
+      "unique_count": 21,
+      "unique_percent": 0.0128
+    }
+  ],
+  "all_benign_accuracy_percent": 98.7204,
+  "empty_cells_total": 0,
+  "empty_cells_by_column": {},
+  "inf_cells_total": 250,
+  "inf_cells_by_column": {
+    "Flow Bytes/s": 115,
+    "Flow Packets/s": 135
+  },
+  "nan_cells_total": 20,
+  "nan_cells_by_column": {
+    "Flow Bytes/s": 20
+  },
+  "nonnumeric_cells_total": 0,
+  "nonnumeric_cells_by_column": {},
+  "rows_with_inf_or_nan": 135,
+  "notes": [
+    "Label strings in the raw CSV contain U+FFFD where a dash was lost; 'label' replaces U+FFFD with '-' for readability, 'label_raw' is the raw string.",
+    "Counts are for this one file only, not the whole CICIDS2017 dataset."
+  ]
+}
