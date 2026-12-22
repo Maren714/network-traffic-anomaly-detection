@@ -12,7 +12,6 @@ data/*
 !data/README.md
 
 # Outputs
-results/
 *.joblib
 *.pkl
 
