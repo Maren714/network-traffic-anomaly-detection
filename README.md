@@ -2,8 +2,8 @@
 
 A reproducible first project at the intersection of **network security and machine learning**: comparing simple detection baselines on public intrusion-detection datasets, with attention to class imbalance, feature redundancy, and data leakage.
 
-> **Status: planning (Week 1) — as of 2026-12-22.**
-> There are no experiments or results yet. This repository is updated weekly; anything not done is marked as not done.
+> **Status: Week 1 in progress — 2026-12-22.**
+> One CICIDS2017 file is downloaded and the first EDA is complete. No models have been trained yet and the paper reading is not finished. This repository is updated weekly; anything not done is marked as not done.
 
 ## Question
 
@@ -15,18 +15,37 @@ The scope may be narrowed after the Week 1 reading and EDA. Any change will be r
 
 ## Data
 
-Candidate public datasets (not yet downloaded or chosen — see [data/README.md](data/README.md)):
+**Current sample:** one day-file from **CICIDS2017** — `Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv` (170,366 rows, 79 columns). Dataset provenance, mirror and checksum are recorded in [data/README.md](data/README.md). Raw and processed data are not committed to this repository.
 
-- **CICIDS2017** — labelled flow features from benign traffic and several attack families.
-- **UNSW-NB15** — nine attack categories, with a separate train/test split.
+**Later candidate:** UNSW-NB15, for an optional cross-dataset check.
 
-Raw and processed data will not be committed to this repository.
+## First EDA — 2026-12-22
+
+Run with [scripts/eda_first_look.py](scripts/eda_first_look.py) (Python standard library only). Full outputs: [results/eda_summary.md](results/eda_summary.md), [results/eda_summary.json](results/eda_summary.json), [results/label_counts.csv](results/label_counts.csv).
+
+| Label (readable) | Rows | Share | After exact dedupe |
+| --- | ---: | ---: | ---: |
+| BENIGN | 168,186 | 98.7204% | 162,157 |
+| Web Attack - Brute Force | 1,507 | 0.8846% | 1,470 |
+| Web Attack - XSS | 652 | 0.3827% | 652 |
+| Web Attack - Sql Injection | 21 | 0.0123% | 21 |
+| **Total** | **170,366** | **100%** | **164,300** |
+
+What stands out:
+
+- **Severe class imbalance:** an all-BENIGN classifier would already score 98.72% accuracy and catch no attack. Only 1.28% of rows are attacks; Sql Injection has just 21 rows, so its per-class results will be unreliable on this sample.
+- **Duplicates:** 6,066 exact duplicate rows (3.56%). They must be removed before splitting into train/test, otherwise the same flow can leak across both sides.
+- **Non-finite values:** 135 rows contain inf/NaN. `Flow Bytes/s` has 115 inf + 20 NaN; `Flow Packets/s` has 135 inf. No empty cells.
+- **Duplicate column name:** `Fwd Header Length` appears twice (79 columns, 78 unique names).
+- **Damaged label text:** the raw Web Attack labels contain U+FFFD where a dash was lost. The readable `label` replaces it with `-`; `label_raw` in `label_counts.csv` keeps the original.
+
+These are observations only. No cleaning, feature choice, split or model has been done yet — those are Week 2 work.
 
 ## Six-week plan (6–8 h per week)
 
 | Week | Focus | Deliverable | Status |
 | --- | --- | --- | --- |
-| 1 | Choose a dataset, check its terms, small-sample EDA, read 3 papers | EDA notes; 3 paper notes | Not started |
+| 1 | Choose a dataset, check its terms, small-sample EDA, read 3 papers | EDA notes; 3 paper notes | In progress — sample and EDA done; paper reading pending |
 | 2 | Cleaning, leakage-aware evaluation split, LR and RF baselines | Evaluation script; baseline table | Not started |
 | 3 | Class imbalance handling, feature selection, model comparison | Comparison table | Not started |
 | 4 | Error analysis; optional cross-dataset test or MLP | Error analysis notes | Not started |
@@ -47,15 +66,16 @@ Raw and processed data will not be committed to this repository.
 ```text
 README.md          this file
 weekly-log.md      short weekly entries: goal, done, stuck, next
-requirements.txt   Python dependencies (to be pinned once the environment is fixed)
-data/              data notes only; raw and processed data are ignored by git
-notebooks/         exploratory notebooks
-scripts/           reusable evaluation / training scripts
+requirements.txt   Python dependencies (pandas, scikit-learn, matplotlib, jupyterlab; to be pinned)
+data/              data notes; raw and processed data are ignored by git
+scripts/           code; start with eda_first_look.py
+results/           small committed outputs: EDA summary, label counts
+notebooks/         exploratory notebooks (not used yet)
 ```
 
 ## Weekly log
 
-See [weekly-log.md](weekly-log.md). Current state: planning only; no results to report yet.
+See [weekly-log.md](weekly-log.md). Current state: Week 1 sample and first EDA done; no models yet.
 
 ## Possible extensions (not commitments)
 
