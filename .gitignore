@@ -1,0 +1,20 @@
+# Environments
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Data — never commit raw or processed datasets
+data/*
+!data/README.md
+
+# Outputs
+results/
+*.joblib
+*.pkl
+
+# Secrets
+.env

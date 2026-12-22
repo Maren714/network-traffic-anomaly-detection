@@ -1,0 +1,10 @@
+# Core dependencies. Pin exact versions after the environment is set up.
+numpy
+pandas
+scikit-learn
+matplotlib
+jupyterlab
+
+# Optional — uncomment only if actually used:
+# imbalanced-learn
+# lightgbm
